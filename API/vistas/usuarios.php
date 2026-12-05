@@ -1,4 +1,11 @@
-<table border="1" cellpadding="2" cellspacing="0">
+<?php
+session_start();
+if (!isset($_SESSION["username"])) {
+    header("Location: ../login.php");
+    exit;
+}
+?>
+<table border="1" cellpadding="8" cellspacing="0">
     <tr>
         <th>Nombre de usuario</th>
         <th>Nombres</th>
@@ -7,13 +14,12 @@
     <?php
     $json = file_get_contents("http://localhost/API/serviAPI.php");
     $respuesta = json_decode($json, true);
-    $usuarios = $respuesta["datos"] ?? [];
 
-    foreach ($usuarios as $u) {
+    foreach ($respuesta["datos"] as $u) {
         echo "<tr>";
-        echo "<td>" . htmlspecialchars($u["username"]) . "</td>";
-        echo "<td>" . htmlspecialchars($u["nombres"]) . "</td>";
-        echo "<td>" . htmlspecialchars($u["apellidos"]) . "</td>";
+        echo "<td>" . $u["username"] . "</td>";
+        echo "<td>" . $u["nombres"] . "</td>";
+        echo "<td>" . $u["apellidos"] . "</td>";
         echo "</tr>";
     }
     ?>
