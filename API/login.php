@@ -1,9 +1,6 @@
-<form method="post" action="">
-    <input type="text" name="username" placeholder="Ingrese username"><br>
-    <input type="password" name="password" placeholder="Ingrese contraseña"><br>
-    <input type="submit" value="Login">
-</form>
 <?php
+session_start();
+
 if (!empty($_POST)) {
     $username = $_POST["username"];
     $password = $_POST["password"];
@@ -15,11 +12,19 @@ if (!empty($_POST)) {
     $stmt = $conexion->prepare("SELECT password FROM usuario WHERE username = ?");
     $stmt->execute([$username]);
     $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
+    $conn->cerrar();
 
     if (!$usuario || $password !== $usuario["password"]) {
         echo "usuario y/o contraseña invalidos";
     } else {
-        echo "acceso concedido";
+        $_SESSION["username"] = $username;
+        header("Location: vistas/usuarios.php");
+        exit;
     }
-    $conn->cerrar();
 }
+?>
+<form method="post" action="">
+    <input type="text" name="username" placeholder="Ingrese username"><br>
+    <input type="password" name="password" placeholder="Ingrese contraseña"><br>
+    <input type="submit" value="Login">
+</form>
